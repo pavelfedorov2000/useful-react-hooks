@@ -21,11 +21,15 @@ export const isDefined = (...values: unknown[]): boolean =>
 //const result2 = isDefined(1, null, 'Hello');   // false
 //const result3 = isDefined(undefined, 'World'); // false
 
-export function isObj(value: unknown): value is Record<string, unknown> {
+export function getIsObj(value: unknown): value is Record<string, unknown> {
   // 1) type of null = object
   // 2) arrays also objects
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
+
+export const getIsRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+
+export const getIsDefined = (...values: unknown[]) => values.every((value) => value !== undefined && value !== null);
 
 // Examples:
 //console.log(isObj({ key: 'value' })); // true

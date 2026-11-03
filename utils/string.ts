@@ -56,3 +56,13 @@ export function removeTrailingSlash(str: string): string {
 //console.log(removeTrailingSlash("/"));                  // ""
 //console.log(removeTrailingSlash(""));                   // ""
 //console.log(removeTrailingSlash(null));                 // null
+
+export const readString = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
+
+export const trimToNonEmptyString = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+
+  const trimmed = value.trim();
+
+  return trimmed === '' ? undefined : trimmed;
+};

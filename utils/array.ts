@@ -1,3 +1,5 @@
+import type { TFalsy, TWithUniqId } from "../types";
+
 export const repeatArray = <T = unknown>(array: T[], n: number): T[] => [].concat(...Array(n).fill(array));
 
 export const checkIsArray = (array: unknown): array is unknown[] => Array.isArray(array);
@@ -28,3 +30,25 @@ export const sliceArray = <T>(arr: T[] = [], limit: number = 2): T[] => arr.slic
 //console.log(sliceArray([1, 2, 3, 4], 2)); // [1, 2]
 //console.log(sliceArray([10, 20, 30], 5)); // [10, 20, 30]
 //console.log(sliceArray([], 3)); // []
+
+export function moveItemToIndex<T = unknown>(array: Array<T>, from: number, to: number) {
+  if (!Array.isArray(array) || !array.length) {
+    return array;
+  }
+
+  const item = array[from];
+  const arrayToMutate = [...array];
+  arrayToMutate.splice(from, 1);
+  arrayToMutate.splice(to, 0, item);
+
+  return arrayToMutate;
+}
+
+export const getIsTruthy = <T>(value: T): value is Exclude<T, TFalsy> => Boolean(value);
+export const filterBoolean = <T>(items: readonly T[]) => items.filter(getIsTruthy);
+
+export const getListWithUniqId = <T extends object>(list?: readonly T[]): TWithUniqId<T>[] => {
+  if (!list?.length) return [];
+
+  return list.map((item) => ({ ...item, _id: crypto.randomUUID() }));
+};
